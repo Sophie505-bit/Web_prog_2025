@@ -128,3 +128,68 @@ body {
 .cart-item:last-child {
     border-bottom: none;
 }
+/* Элементы корзины */
+.cart-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    background-color: #d9b38c;
+}
+
+.cart-item-info {
+    flex-grow: 1;
+    margin-left: 1rem;
+}
+
+.cart-item-info h4 {
+    margin-bottom: 0.3rem;
+    color: #4d3319;
+}
+
+.cart-item-price {
+    color: #6f4e37;
+    font-weight: bold;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+}
+
+.quantity-btn {
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.quantity-btn:hover {
+    background: #e6e6e6;
+}
+
+.quantity {
+    margin: 0 0.5rem;
+    font-weight: bold;
+    min-width: 20px;
+    text-align: center;
+}
+
+.remove-btn {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.remove-btn:hover {
+    background: #ff5252;
+}
