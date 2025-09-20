@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoffeeHub - Доставка напитков</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <h1>CoffeeHub</h1>
+            <p>Доставка профессионально приготовленных напитков</p>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main">
+        <div class="container">
+            <!-- Секция с товарами -->
+            <section class="products" id="products">
+                <h2>Наши напитки</h2>
+                <div class="products-grid" id="products-grid">
+                    <!-- Карточки товаров будут добавляться через JS -->
+                </div>
+            </section>
+
+            <!-- Секция корзины (изначально скрыта) -->
+            <section class="cart" id="cart-section">
+                <h2>Ваша корзина</h2>
+                <div class="cart-items" id="cart-items">
+                    <!-- Товары в корзине будут здесь -->
+                </div>
+                <div class="cart-total">
+                    Итого: <span id="cart-total-price">0</span> руб.
+                </div>
+                <button class="checkout-btn" id="checkout-btn">Оформить заказ</button>
+            </section>
+        </div>
+    </main>
+
+    <!-- Модальное окно для оформления заказа -->
+    <div class="modal" id="order-modal">
+        <div class="modal-content">
+            <span class="close" id="close-modal">&times;</span>
+            <h2>Оформление заказа</h2>
+            <form id="order-form">
+                <input type="text" placeholder="Имя" required>
+                <input type="text" placeholder="Фамилия" required>
+                <input type="text" placeholder="Адрес доставки" required>
+                <input type="tel" placeholder="Телефон" required>
+                <button type="submit">Создать заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Сообщение об успешном заказе -->
+    <div class="success-message" id="success-message">
+        <p>Заказ создан!</p>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <p>CoffeeHub © 2025</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
