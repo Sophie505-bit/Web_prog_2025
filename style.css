@@ -1,0 +1,19 @@
+/* Базовые стили */
+* {
+    margin: 0; /*внешние отступы*/
+    padding: 0;/*внутренние отступы*/
+    box-sizing: border-box;/*общая ширина элемента 200 px*/
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f6f2;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto; /*выравнивание по центру*/
+    padding: 0 1rem;
+}
