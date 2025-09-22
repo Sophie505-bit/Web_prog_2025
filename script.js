@@ -1,63 +1,69 @@
-// Данные товаров
+// Данные товаров с путями к изображениям
 const products = [
     {
         id: 1,
         name: "Эспрессо",
         price: 150,
         category: "кофейные",
-        description: "Классический крепкий кофе из Руанды  с нотами мёда, вишни и грейпфрута",
-        image:""
+        description: "Классический крепкий кофе из Руанды с нотами мёда, вишни и грейпфрута",
+        image: "images/espresso.jpg"
     },
     {
         id: 2,
         name: "Капучино",
         price: 180,
         category: "кофейные",
-        description: "Кофе с нежной молочной пенкой"
+        description: "Кофе с нежной молочной пенкой",
+        image: "images/capuch.jpg"
     },
     {
         id: 3,
         name: "Латте",
         price: 190,
         category: "кофейные",
-        description: "Нежный кофе с молоком"
+        description: "Нежный кофе с молоком",
+        image: "images/latte.jpg"
     },
     {
         id: 4,
         name: "Американо",
         price: 160,
         category: "кофейные",
-        description: "Разбавленный эспрессо"
+        description: "Разбавленный эспрессо",
+        image: "images/americano.jpg"
     },
     {
         id: 5,
         name: "Раф",
         price: 200,
         category: "кофейные",
-        description: "Кофе со сливками и ванильным сахаром"
+        description: "Кофе со сливками и ванильным сахаром",
+        image: "images/raf.jpg"
     },
     {
         id: 6,
         name: "Чай Матча Латте",
         price: 120,
         category: "некофейные",
-        description: "Напиток на основе японского чая матчи и взбитого молока"
+        description: "Напиток на основе японского чая матчи и взбитого молока",
+        image: "images/matcha.jpg"
     },
     {
         id: 7,
         name: "Чай цитрус-маракуйя",
         price: 120,
         category: "некофейные",
-        description: "Горячий витаминный напиток из апельсина, маракуйи и лайма"
+        description: "Горячий витаминный напиток из апельсина, маракуйи и лайма",
+        image: "images/citrus_tea.jpeg"
     },
     {
         id: 8,
         name: "Какао",
         price: 160,
         category: "некофейные",
-        description: "Нежный шоколадный напиток"
-    },
-    
+        description: "Нежный шоколадный напиток",
+        image: "images/cacao.jpg"
+    }
 ];
 
 // Класс для управления корзиной
@@ -77,6 +83,13 @@ class Cart {
     // Сохранение корзины в localStorage
     saveCart() {
         localStorage.setItem('cart', JSON.stringify(this.items));
+        this.updateCartCount();
+    }
+
+    // Обновление счетчика корзины
+    updateCartCount() {
+        const count = this.items.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById('cart-count').textContent = count;
     }
 
     // Добавление товара в корзину
@@ -136,29 +149,27 @@ class Cart {
         this.items = [];
         this.total = 0;
         localStorage.removeItem('cart');
+        this.updateCartCount();
         this.renderCart();
     }
 
     // Показать уведомление о добавлении в корзину
     showCartNotification(productName) {
+        const existingNotification = document.querySelector('.cart-notification');
+        if (existingNotification) {
+            existingNotification.remove();
+        }
+
         const notification = document.createElement('div');
         notification.className = 'cart-notification';
         notification.innerHTML = `<p>${productName} добавлен в корзину!</p>`;
         
-        notification.style.position = 'fixed';
-        notification.style.bottom = '20px';
-        notification.style.right = '20px';
-        notification.style.backgroundColor = '#6f4e37';
-        notification.style.color = 'white';
-        notification.style.padding = '10px 20px';
-        notification.style.borderRadius = '4px';
-        notification.style.zIndex = '1000';
-        notification.style.boxShadow = '0 2px 10px rgba(0,0,0,0.2)';
-        
         document.body.appendChild(notification);
         
         setTimeout(() => {
-            document.body.removeChild(notification);
+            if (notification.parentNode) {
+                document.body.removeChild(notification);
+            }
         }, 3000);
     }
 
@@ -171,11 +182,8 @@ class Cart {
         if (this.items.length === 0) {
             cartItems.innerHTML = '<p class="empty-cart">Корзина пуста</p>';
             cartTotal.textContent = '0';
-            cartSection.style.display = 'none';
             return;
         }
-        
-        cartSection.style.display = 'block';
         
         cartItems.innerHTML = this.items.map(item => `
             <div class="cart-item">
@@ -205,7 +213,7 @@ function renderProducts() {
     
     productsGrid.innerHTML = products.map(product => `
         <div class="product-card">
-            <div class="product-image">${product.name}</div>
+            <div class="product-image" style="background-image: url('${product.image}')"></div>
             <div class="product-info">
                 <h3>${product.name}</h3>
                 <p class="product-category">${product.category}</p>
@@ -271,11 +279,12 @@ orderForm.addEventListener('submit', (e) => {
         successMessage.style.display = 'none';
         cart.clear();
         orderForm.reset();
-    }, 2000);
+    }, 3000);
 });
 
 // Инициализация при загрузке страницы
 document.addEventListener('DOMContentLoaded', () => {
     renderProducts();
     cart.renderCart();
+    cart.updateCartCount();
 });
